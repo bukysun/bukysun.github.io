@@ -96,8 +96,13 @@ article{break-inside:avoid}
 .paper[id]{scroll-margin-top:calc(var(--top) + 12px)}
 .paper:target{box-shadow:inset 3px 0 var(--blue);padding-left:12px}
 .updates,.timeline{margin:0;font-size:16px;line-height:1.6}
-.updates{padding-left:1.2em}
-.updates li::marker{color:var(--blue)}
+.updates{padding:0;list-style:none}
+.updates li{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.updates strong{white-space:nowrap}
+.updates time{color:var(--muted);font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+.updates li{grid-template-columns:1fr;gap:1px}
+}
 .updates li+li,.timeline div+div{margin-top:10px}
 .timeline div{display:grid;grid-template-columns:145px 1fr;gap:10px}
 .timeline dt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px}
